@@ -26,6 +26,10 @@ Built with **Google ADK** (Agent Development Kit), Gemini, FastAPI and plain Jav
 - **Your choices:** assistant name (Pal, Friend or Buddy), male or female voice, and a pause buffer so it doesn't
   cut you off when you stop to think.
 
+## Demo
+
+[Watch SpeakEasy Demo](docs/demo.mov)
+
 ## How it works
 
 ```
