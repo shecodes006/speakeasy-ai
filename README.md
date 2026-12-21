@@ -1,4 +1,4 @@
-# SpeakEasy
+# SpeakEasy AI
 
 **A voice-first AI English speaking coach.** You talk out loud to an AI conversation partner. It acts like a real
 person (a friend, an interviewer, or the other side of a negotiation), quietly tracks your mistakes while you
