@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakEasy AI — Voice-first AI English Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Blueberry Palette:
+     Periwinkle:    #C4CBE2
+     Dusty Mauve:   #D1BCCB
+     Blueberry:     #7886B0
+     Muted Plum:    #745B7A
+     Midnight Navy: #182032
+  */
+  :root {
+    --bg: #eef0f7;
+    --bg-accent:
+      radial-gradient(circle at 10% 0%, rgba(120, 134, 176, 0.22), transparent 44%),
+      radial-gradient(circle at 92% 8%, rgba(209, 188, 203, 0.32), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(116, 91, 122, 0.10), transparent 45%);
+    --card: #ffffff;
+    --card-soft: #f4f5fa;
+    --ink: #182032;
+    --muted: #5f6982;
+    --line: #d8dcea;
+    --primary: #5e6d99;
+    --primary-hover: #4f5c85;
+    --primary-soft: rgba(120, 134, 176, 0.16);
+    --accent: #745b7a;
+    --accent-soft: rgba(209, 188, 203, 0.32);
+    --you-bg: linear-gradient(135deg, #7886b0, #745b7a);
+    --you-ink: #ffffff;
+    --her-bg: #f1f2f8;
+    --live: #b85d7a;
+    --live-soft: rgba(184, 93, 122, 0.14);
+    --good: #4f7f8c;
+    --good-soft: rgba(79, 127, 140, 0.14);
+    --bar: linear-gradient(180deg, #c4cbe2, #7886b0, #745b7a);
+    --shadow-sm: 0 2px 10px rgba(24, 32, 50, 0.05);
+    --shadow-md: 0 14px 36px rgba(24, 32, 50, 0.10);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121827;
+      --bg-accent:
+        radial-gradient(circle at 12% 0%, rgba(120, 134, 176, 0.22), transparent 44%),
+        radial-gradient(circle at 90% 10%, rgba(116, 91, 122, 0.24), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(196, 203, 226, 0.08), transparent 48%);
+      --card: #182032;
+      --card-soft: #202a40;
+      --ink: #e8ecf6;
+      --muted: #9aa4c0;
+      --line: #2d3852;
+      --primary: #c4cbe2;
+      --primary-hover: #d8ddf0;
+      --primary-soft: rgba(196, 203, 226, 0.14);
+      --accent: #d1bccb;
+      --accent-soft: rgba(209, 188, 203, 0.16);
+      --you-bg: linear-gradient(135deg, #7886b0, #745b7a);
+      --you-ink: #ffffff;
+      --her-bg: #202a40;
+      --live: #d88aa1;
+      --live-soft: rgba(216, 138, 161, 0.16);
+      --good: #b5cbe2;
+      --good-soft: rgba(181, 203, 226, 0.15);
+      --bar: linear-gradient(180deg, #d1bccb, #c4cbe2 45%, #7886b0);
+      --shadow-sm: 0 3px 12px rgba(6, 9, 18, 0.28);
+      --shadow-md: 0 18px 42px rgba(6, 9, 18, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: var(--bg-accent);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    width: 100%;
+    max-width: 900px;
+    padding: 28px 22px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  [hidden] { display: none !important; }
+
+  /* Header & Brand */
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(120, 134, 176, 0.32);
+  }
+
+  .brand-text h1 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  .brand-text .tagline {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.38;
+  }
+
+  .brand-text h1 span {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  h2 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 26px 0 10px;
+  }
+
+  p.sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  nav .who {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid rgba(196, 203, 226, 0.22);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+
+  /* Forms & Controls — 4 bars in ONE line */
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    margin-top: 14px;
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+
+  label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+  }
+
+  select, input {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 10px 11px;
+    background: var(--card-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  select:hover:not(:disabled), input:hover:not(:disabled) {
+    border-color: #7886b0;
+  }
+
+  select:focus-visible, input:focus-visible, button:focus-visible {
+    outline: none;
+    border-color: #c4cbe2;
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  select:disabled, input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  #focusWrap {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* Buttons */
+  button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #7886b0, #745b7a);
+    color: #ffffff;
+    font-size: 0.96rem;
+    letter-spacing: -0.005em;
+    transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    box-shadow: 0 6px 18px rgba(116, 91, 122, 0.32);
+  }
+
+  button:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  button.small {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    box-shadow: none;
+  }
+
+  button.ghost {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  button.ghost:hover:not(:disabled) {
+    background: var(--card-soft);
+    border-color: #7886b0;
+    color: var(--primary);
+    filter: none;
+  }
+
+  button.live {
+    background: linear-gradient(135deg, #b85d7a, #745b7a);
+    color: #fff;
+    box-shadow: 0 0 0 0 rgba(209, 188, 203, 0.45);
+    animation: pulseLive 1.8s infinite;
+  }
+
+  button.live:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  @keyframes pulseLive {
+    0% { box-shadow: 0 0 0 0 rgba(209, 188, 203, 0.45); }
+    70% { box-shadow: 0 0 0 12px rgba(209, 188, 203, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(209, 188, 203, 0); }
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+  }
+
+  /* Auth Card */
+  #authBox {
+    max-width: 430px;
+    margin: 26px auto 0;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 32px 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .auth-hero {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .auth-hero .logo {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
+  }
+
+  .auth-hero h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+  }
+
+  .auth-hero p.sub {
+    font-size: 0.89rem;
+    line-height: 1.45;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card-soft);
+    padding: 5px;
+    border-radius: 999px;
+    margin: 18px 0 20px;
+    border: 1px solid var(--line);
+  }
+
+  .tabs button {
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .tabs button.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+  }
+
+  #authBox label {
+    margin-top: 12px;
+  }
+
+  #authGo {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* Chat / Conversation Stage */
+  .stage {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #log {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 240px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding: 8px 4px;
+  }
+
+  #log:empty::before {
+    content: "Your conversation transcript will appear here once you press Start.";
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin: auto;
+    padding: 36px 20px;
+    opacity: 0.85;
+  }
+
+  .msg {
+    max-width: 80%;
+    padding: 11px 16px;
+    border-radius: 18px;
+    line-height: 1.5;
+    font-size: 0.96rem;
+    box-shadow: var(--shadow-sm);
+    animation: fadeInUp 0.18s ease;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .you {
+    align-self: flex-end;
+    background: var(--you-bg);
+    color: var(--you-ink);
+    border-bottom-right-radius: 5px;
+  }
+
+  .her {
+    align-self: flex-start;
+    background: var(--her-bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 5px;
+  }
+
+  .interim {
+    opacity: 0.65;
+    font-style: italic;
+  }
+
+  .stage-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  #status {
+    color: var(--muted);
+    font-size: 0.89rem;
+    font-weight: 500;
+    min-height: 1.4em;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .err {
+    color: var(--live);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  /* Report & Progress */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat b {
+    display: block;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .stat span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .stat.big {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft), var(--card));
+    border-color: #7886b0;
+  }
+
+  .stat.big b {
+    font-size: 2.15rem;
+    color: var(--primary);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 9px 0;
+  }
+
+  .bar .name {
+    width: 170px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .bar .track {
+    flex: 1;
+    background: var(--card-soft);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  .bar .fill {
+    background: linear-gradient(90deg, #7886b0, #d1bccb);
+    height: 100%;
+    display: block;
+    border-radius: 999px;
+  }
+
+  .bar .n {
+    width: 28px;
+    text-align: right;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 10px 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card p { margin: 6px 0; }
+
+  .cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+  }
+
+  .orig {
+    text-decoration: line-through;
+    color: var(--live);
+    background: var(--live-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .fix {
+    color: var(--good);
+    background: var(--good-soft);
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .why {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 6px 0 0;
+  }
+
+  .up { color: var(--good); font-weight: 600; }
+  .down { color: var(--live); font-weight: 600; }
+
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; font-size: 0.95rem; }
+
+  /* Chart */
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 185px;
+    overflow-x: auto;
+    padding: 16px 12px 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 44px;
+    height: 100%;
+    gap: 4px;
+  }
+
+  .col .v {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .col .b {
+    width: 28px;
+    background: var(--bar);
+    border-radius: 6px 6px 0 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .col .b:hover { opacity: 0.85; }
+  .col .b.none { background: var(--line); height: 6px !important; }
+
+  .dates {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 12px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 14px 14px;
+  }
+
+  .dates span {
+    min-width: 44px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .dayhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sessrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.83rem;
+  }
+
+  footer.foot {
+    text-align: center;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  footer.foot .note { margin: 2px 0; }
+
+  /* Responsive: keep 4 in one line on desktop, wrap cleanly on smaller viewports */
+  @media (max-width: 720px) {
+    .controls-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    main { padding: 18px 14px 48px; }
+    .controls-grid {
+      grid-template-columns: 1fr;
+    }
+    .bar .name { width: 130px; font-size: 0.84rem; }
+    .stage-footer { flex-direction: column; align-items: stretch; }
+    .stage-footer button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">
+      <!-- Glowing Voice Ring Logo -->
+      <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bbRing" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C4CBE2"/>
+            <stop offset="45%" stop-color="#7886B0"/>
+            <stop offset="78%" stop-color="#745B7A"/>
+            <stop offset="100%" stop-color="#D1BCCB"/>
+          </linearGradient>
+          <linearGradient id="bbWave" x1="16" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7886B0"/>
+            <stop offset="38%" stop-color="#C4CBE2"/>
+            <stop offset="72%" stop-color="#D1BCCB"/>
+            <stop offset="100%" stop-color="#C4CBE2"/>
+          </linearGradient>
+          <radialGradient id="bbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7886B0" stop-opacity="0.38"/>
+            <stop offset="70%" stop-color="#745B7A" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#182032" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="#182032"/>
+        <circle cx="32" cy="32" r="26" fill="url(#bbGlow)"/>
+        <!-- Open glowing voice ring -->
+        <path d="M47.8 22.8 A19 19 0 1 0 47.8 41.2" stroke="url(#bbRing)" stroke-width="5.2" stroke-linecap="round" filter="url(#softGlow)"/>
+        <!-- Secondary delicate inner voice wave -->
+        <path d="M18 32 C21.5 32, 23 26.5, 25.5 26.5 C28 26.5, 29 38, 32 38 C35 38, 36.2 21, 39 21 C41.8 21, 42.8 36, 45.5 36 C47.5 36, 48.8 32, 51 32"
+              stroke="#D1BCCB" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Primary flowing voice wave emerging from the ring gap -->
+        <path d="M17.5 32 C21 32, 22.5 24, 25 24 C27.5 24, 29 40, 32 40 C35 40, 36.2 18.5, 39 18.5 C41.8 18.5, 43 37.5, 45.5 37.5 C47.5 37.5, 49 32, 51.5 32"
+              stroke="url(#bbWave)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+      </svg>
+      <div class="brand-text">
+        <h1>SpeakEasy <span>AI</span></h1>
+        <p class="tagline">Voice-first AI English speaking coach with mistake reports and progress tracking, built with Google ADK</p>
+      </div>
+    </div>
+    <nav id="nav" hidden>
+      <span class="who" id="who"></span>
+      <button class="small ghost" id="navPractice">Practice</button>
+      <button class="small ghost" id="navProgress">My progress</button>
+      <button class="small ghost" id="navLogout">Log out</button>
+    </nav>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="auth" hidden>
+    <div id="authBox">
+      <div class="auth-hero">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bbRingAuth" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C4CBE2"/>
+              <stop offset="45%" stop-color="#7886B0"/>
+              <stop offset="78%" stop-color="#745B7A"/>
+              <stop offset="100%" stop-color="#D1BCCB"/>
+            </linearGradient>
+            <linearGradient id="bbWaveAuth" x1="16" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7886B0"/>
+              <stop offset="38%" stop-color="#C4CBE2"/>
+              <stop offset="72%" stop-color="#D1BCCB"/>
+              <stop offset="100%" stop-color="#C4CBE2"/>
+            </linearGradient>
+            <radialGradient id="bbGlowAuth" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7886B0" stop-opacity="0.38"/>
+              <stop offset="70%" stop-color="#745B7A" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#182032" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softGlowAuth" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="2.2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="#182032"/>
+          <circle cx="32" cy="32" r="26" fill="url(#bbGlowAuth)"/>
+          <path d="M47.8 22.8 A19 19 0 1 0 47.8 41.2" stroke="url(#bbRingAuth)" stroke-width="5.2" stroke-linecap="round" filter="url(#softGlowAuth)"/>
+          <path d="M18 32 C21.5 32, 23 26.5, 25.5 26.5 C28 26.5, 29 38, 32 38 C35 38, 36.2 21, 39 21 C41.8 21, 42.8 36, 45.5 36 C47.5 36, 48.8 32, 51 32"
+                stroke="#D1BCCB" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 32 C21 32, 22.5 24, 25 24 C27.5 24, 29 40, 32 40 C35 40, 36.2 18.5, 39 18.5 C41.8 18.5, 43 37.5, 45.5 37.5 C47.5 37.5, 49 32, 51.5 32"
+                stroke="url(#bbWaveAuth)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlowAuth)"/>
+        </svg>
+        <h2>Welcome to SpeakEasy AI</h2>
+        <p class="sub">Voice-first AI English speaking coach with mistake reports and progress tracking, built with Google ADK.</p>
+      </div>
+      <div class="tabs">
+        <button class="small" id="tabLogin">Log in</button>
+        <button class="small ghost" id="tabSignup">Sign up</button>
+      </div>
+      <label for="u">Username</label>
+      <input id="u" autocomplete="username" maxlength="20" placeholder="Enter your username">
+      <label for="p">Password</label>
+      <input id="p" type="password" autocomplete="current-password" placeholder="Enter your password">
+      <div id="authErr" class="err" style="min-height:1.4em;margin-top:8px"></div>
+      <button id="authGo">Log in</button>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice" hidden>
+    <p class="sub">Choose a field, press start and just talk. Press stop when you are done to get your report.</p>
+    <div class="controls-card">
+      <div class="controls-grid">
+        <label>Field <select id="field"></select></label>
+        <label>Call your assistant <select id="aname"></select></label>
+        <label>Voice <select id="voice"></select></label>
+        <label>Pause buffer
+          <select id="patience">
+            <option value="1500">Quick (1.5 s)</option>
+            <option value="3000" selected>Normal (3 s)</option>
+            <option value="5000">Patient (5 s)</option>
+          </select>
+        </label>
+      </div>
+      <div id="focusWrap" hidden>
+        <label>Role or scenario <span style="font-weight:400">(optional)</span>
+          <input id="focus" maxlength="80" placeholder="e.g. software engineer at a startup">
+        </label>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="log" aria-live="polite"></div>
+      <p id="warn" class="err" hidden>This browser has no speech recognition. Open the page in Chrome or Edge.</p>
+      <div class="stage-footer">
+        <div id="status"></div>
+        <button id="toggle">Start conversation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" hidden aria-live="polite"></section>
+
+  <!-- PROGRESS -->
+  <section id="progress" hidden>
+    <h2 style="margin-top:0">My progress</h2>
+    <div id="pBody"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="note" id="ver">SpeakEasy AI v3 · Built with Google ADK</p>
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const VIEWS = ['auth', 'practice', 'report', 'progress'];
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function show(view) { VIEWS.forEach(v => $(v).hidden = (v !== view)); window.scrollTo(0, 0); }
+
+let token = lsGet('se_token'), cfg = null;
+let busyNav = false;
+
+// ---------------- API ----------------
+async function api(path, method = 'POST', body) {
+  const headers = {'Content-Type': 'application/json'};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const r = await fetch(path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body)});
+  if (r.status === 401 && path !== '/login' && path !== '/signup') { loggedOut(); throw new Error('Please log in again.'); }
+  return r;
+}
+async function apiJson(path, method, body) {
+  const r = await api(path, method, body);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || ('Error ' + r.status));
+  return data;
+}
+
+// ---------------- auth ----------------
+let authMode = 'login';
+function setAuthMode(m) {
+  authMode = m;
+  $('tabLogin').className = 'small' + (m === 'login' ? '' : ' ghost');
+  $('tabSignup').className = 'small' + (m === 'signup' ? '' : ' ghost');
+  $('authGo').textContent = m === 'login' ? 'Log in' : 'Create account';
+  $('p').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  $('authErr').textContent = '';
+}
+$('tabLogin').onclick = () => setAuthMode('login');
+$('tabSignup').onclick = () => setAuthMode('signup');
+$('authGo').onclick = async () => {
+  $('authErr').textContent = '';
+  try {
+    const d = await apiJson('/' + authMode, 'POST', {username: $('u').value, password: $('p').value});
+    token = d.token; lsSet('se_token', token); $('p').value = '';
+    await enterApp();
+  } catch (e) { $('authErr').textContent = e.message; }
+};
+['u', 'p'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('authGo').click(); }));
+
+function loggedOut() {
+  token = null; cfg = null; lsSet('se_token', null);
+  $('nav').hidden = true; show('auth');
+}
+$('navLogout').onclick = async () => { try { await api('/logout'); } catch (e) {} loggedOut(); };
+
+async function enterApp() {
+  cfg = await apiJson('/me', 'GET');
+  $('who').textContent = cfg.username;
+  $('nav').hidden = false;
+  fillPractice();
+  resetPractice();
+  show('practice');
+}
+
+// ---------------- practice setup ----------------
+function fillPractice() {
+  $('field').innerHTML = ''; $('aname').innerHTML = ''; $('voice').innerHTML = '';
+  cfg.fields.forEach(f => { const o = el('option', '', f.label); o.value = f.key; o.dataset.roleplay = f.roleplay ? '1' : ''; o.dataset.persona = f.persona_name || ''; $('field').appendChild(o); });
+  cfg.names.forEach(n => { const o = el('option', '', n); o.value = n; $('aname').appendChild(o); });
+  [['female', 'Female voices'], ['male', 'Male voices']].forEach(([k, label]) => {
+    const g = document.createElement('optgroup'); g.label = label;
+    cfg.voices[k].forEach(v => { const o = el('option', '', v.label); o.value = v.id; g.appendChild(o); });
+    $('voice').appendChild(g);
+  });
+  const sp = lsGet('se_patience'); if (sp) $('patience').value = sp;
+  toggleFocus();
+  $('aname').value = cfg.prefs.assistant_name;
+  $('voice').value = cfg.prefs.voice;
+}
+function isRoleplay() { const o = $('field').selectedOptions[0]; return !!(o && o.dataset.roleplay); }
+function toggleFocus() {
+  const rp = isRoleplay(); $('focusWrap').hidden = !rp;
+  $('focus').placeholder = $('field').value === 'negotiation'
+    ? 'e.g. asking my manager for a raise' : 'e.g. software engineer at a startup';
+}
+$('field').onchange = toggleFocus;
+async function savePrefs() {
+  try { await apiJson('/prefs', 'POST', {assistant_name: $('aname').value, voice: $('voice').value}); } catch (e) {}
+}
+$('patience').onchange = () => lsSet('se_patience', $('patience').value);
+$('aname').onchange = savePrefs;
+$('voice').onchange = savePrefs;
+
+// ---------------- conversation ----------------
+let sessionId, userTurns, active, busy, rec, interimEl, player;
+function aname() { const o = $('field').selectedOptions[0]; return (o && o.dataset.persona) || $('aname').value; }
+function setStatus(t, err) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+function setNavDisabled(d) { busyNav = d; ['navPractice', 'navProgress', 'navLogout'].forEach(id => $(id).disabled = d); }
+
+function resetPractice() {
+  sessionId = crypto.randomUUID(); userTurns = 0; active = false; busy = false;
+  $('log').innerHTML = ''; setStatus('');
+  const b = $('toggle'); b.disabled = false; b.textContent = 'Start conversation'; b.classList.remove('live');
+  b.onclick = () => active ? stop() : start();
+  ['field', 'aname', 'voice', 'patience', 'focus'].forEach(id => $(id).disabled = false);
+  setNavDisabled(false);
+  if (!SR) { $('warn').hidden = false; b.disabled = true; }
+}
+
+function add(cls, text) {
+  const d = el('div', 'msg ' + cls, text);
+  $('log').appendChild(d); d.scrollIntoView({block: 'end'});
+  return d;
+}
+
+function patienceMs() { return Number($('patience').value) || 3000; }
+
+function listen() {
+  if (!active || busy) return;
+  rec = new SR();
+  rec.lang = 'en-IN';          // understands your accent; the assistant's voice is separate
+  rec.interimResults = true;
+  rec.continuous = true;       // WE decide when you are finished (after the pause buffer), not the browser
+  let text = '', timer = null;
+  const finish = () => { clearTimeout(timer); try { rec.stop(); } catch (e) {} };
+  rec.onstart = () => setStatus('Listening...');
+  rec.onresult = (e) => {
+    text = Array.from(e.results).map(r => r[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
+    if (!interimEl) interimEl = add('you interim', '');
+    interimEl.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(finish, patienceMs());     // only send after this much silence
+  };
+  rec.onerror = (e) => {
+    if (e.error === 'not-allowed') { stop(false); setStatus('Microphone blocked. Allow it in the address bar.', true); }
+  };
+  rec.onend = () => {
+    clearTimeout(timer);
+    if (interimEl) { interimEl.remove(); interimEl = null; }
+    if (!active) return;
+    if (text) send(text); else listen();
+  };
+  rec.start();
+}
+
+async function send(text) {
+  busy = true; add('you', text); userTurns++;
+  setStatus(aname() + ' is thinking...');
+  let reply;
+  try {
+    reply = (await apiJson('/chat', 'POST', {session_id: sessionId, field: $('field').value, text})).reply;
+  } catch (err) {
+    setStatus('Problem: ' + err.message + ' (check the terminal). Say it again to retry.', true);
+    busy = false; if (active) setTimeout(listen, 2000);
+    return;
+  }
+  await speakReply(reply);
+}
+
+// Split the reply into short pieces, request all their audio at once, and start playing the first piece
+// as soon as it is ready. The text appears at the moment the voice starts.
+function chunkText(t) {
+  const parts = (t.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [t]).map(s => s.trim()).filter(Boolean);
+  const out = []; let cur = '';
+  for (const p of parts) { cur = cur ? cur + ' ' + p : p; if (cur.length >= 35) { out.push(cur); cur = ''; } }
+  if (cur) { if (out.length && cur.length < 15) out[out.length - 1] += ' ' + cur; else out.push(cur); }
+  return out.length ? out : [t];
+}
+
+async function fetchAudio(text) {
+  try {
+    const r = await api('/tts', 'POST', {text, voice: $('voice').value});
+    if (!r.ok) return null;
+    return URL.createObjectURL(await r.blob());
+  } catch (e) { return null; }
+}
+
+function playUrl(url) {
+  return new Promise((resolve) => {
+    player = new Audio(url);
+    const end = () => { URL.revokeObjectURL(url); resolve(); };
+    player.onended = end; player.onerror = end;
+    player.onpause = () => { if (!player.ended) end(); };    // Stop button
+    player.play().catch(end);
+  });
+}
+
+function fallbackSpeak(text) {
+  return new Promise((resolve) => {
+    const vs = speechSynthesis.getVoices();
+    const male = /male voice/i.test($('voice').selectedOptions[0].parentElement.label);
+    const want = male ? /daniel|alex|fred|google us/i : /samantha|ava|allison|zoe|google us/i;
+    const u = new SpeechSynthesisUtterance(text);
+    const v = vs.find(v => v.lang === 'en-US' && want.test(v.name)) || vs.find(v => v.lang === 'en-US');
+    if (v) u.voice = v;
+    u.lang = 'en-US'; u.onend = resolve; u.onerror = resolve;
+    speechSynthesis.speak(u);
+  });
+}
+
+async function speakReply(reply) {
+  let shown = false;
+  const showText = () => { if (!shown) { shown = true; add('her', reply); } };
+  const chunks = chunkText(reply);
+  const audio = chunks.map(fetchAudio);
+  setStatus(aname() + ' is getting ready to speak...');
+  try {
+    for (let i = 0; i < chunks.length; i++) {
+      const url = await audio[i];
+      if (!active) { showText(); return; }
+      showText();
+      setStatus(aname() + ' is speaking...');
+      if (!url) { await fallbackSpeak(chunks.slice(i).join(' ')); break; }
+      await playUrl(url);
+      if (!active) return;
+    }
+  } catch (e) { showText(); }
+  showText();
+  if (active) { busy = false; listen(); }
+}
+
+function start() {
+  active = true; const b = $('toggle');
+  b.textContent = 'Stop and get my report'; b.classList.add('live');
+  ['field', 'aname', 'voice', 'patience', 'focus'].forEach(id => $(id).disabled = true);
+  setNavDisabled(true);
+  if (isRoleplay()) openSession(); else listen();
+}
+
+// Interview / negotiation: the assistant speaks first, in role, so the session is focused from the start.
+async function openSession() {
+  busy = true; setStatus(aname() + ' is getting ready...');
+  try {
+    const d = await apiJson('/start', 'POST', {session_id: sessionId, field: $('field').value, focus: $('focus').value});
+    await speakReply(d.reply);
+  } catch (err) {
+    const msg = err.message; resetPractice(); setStatus('Could not start: ' + msg, true);
+  }
+}
+
+function stop(wantReport = true) {
+  active = false; busy = false;
+  speechSynthesis.cancel(); if (player) player.pause(); if (rec) rec.abort();
+  const b = $('toggle'); b.classList.remove('live');
+  if (wantReport && userTurns > 0) { b.disabled = true; b.textContent = 'Preparing report...'; getReport(); }
+  else { resetPractice(); }
+}
+
+async function getReport() {
+  setStatus('Finishing the analysis and writing your report. This can take up to 30 seconds...');
+  try {
+    const rep = await apiJson('/report', 'POST', {session_id: sessionId});
+    if (rep.empty) { resetPractice(); return; }
+    setNavDisabled(false);
+    renderSessionReport(rep, {primary: ['Practice again', () => { resetPractice(); show('practice'); }],
+                              secondary: ['See my progress', openProgress]});
+  } catch (err) {
+    setStatus('Could not build the report: ' + err.message, true);
+    const b = $('toggle'); b.disabled = false; b.textContent = 'Try report again';
+    b.onclick = () => { b.disabled = true; getReport(); };
+  }
+}
+
+// ---------------- session report ----------------
+function statCard(v, l, big) {
+  const s = el('div', 'stat' + (big ? ' big' : '')); s.appendChild(el('b', '', String(v))); s.appendChild(el('span', '', l)); return s;
+}
+function listBlock(root, title, items) {
+  if (!items || !items.length) return;
+  root.appendChild(el('h2', '', title)); const ul = el('ul');
+  items.forEach(i => ul.appendChild(el('li', '', i))); root.appendChild(ul);
+}
+function mistakeCard(cat, x) {
+  const c = el('div', 'card');
+  c.appendChild(el('div', 'cat', cat));
+  const line = el('p'); line.appendChild(el('span', 'orig', x.original));
+  line.appendChild(document.createTextNode('  \u2192  ')); line.appendChild(el('span', 'fix', x.correction));
+  c.appendChild(line); c.appendChild(el('p', 'why', x.explanation));
+  return c;
+}
+
+function renderSessionReport(rep, buttons) {
+  const root = $('report'); root.innerHTML = '';
+  root.appendChild(el('h1', '', 'Session report'));
+  root.appendChild(el('p', 'sub', (rep.field_label || '') + (rep.ai && rep.ai.summary ? '. ' + rep.ai.summary : '')));
+  const st = rep.stats, grid = el('div', 'stats');
+  grid.appendChild(statCard(rep.score === null || rep.score === undefined ? '\u2013' : rep.score, 'accuracy score (out of 100)', true));
+  grid.appendChild(statCard(st.minutes + ' min', 'session length'));
+  grid.appendChild(statCard(st.turns, 'times you spoke'));
+  grid.appendChild(statCard(st.avg_words_per_turn, 'words per turn'));
+  grid.appendChild(statCard(st.unique_words, 'different words used'));
+  grid.appendChild(statCard(st.mistakes_per_100_words, 'mistakes per 100 words'));
+  root.appendChild(grid);
+  if (rep.score === null || rep.score === undefined)
+    root.appendChild(el('p', 'note', 'Speak at least 40 words in a session to get a score.'));
+  else
+    root.appendChild(el('p', 'note', 'The score comes from how many mistakes you make per 100 words. It measures accuracy, not fluency.'));
+
+  if (rep.by_category.length) {
+    root.appendChild(el('h2', '', 'Where the mistakes were'));
+    const max = rep.by_category[0].count;
+    rep.by_category.forEach(c => {
+      const row = el('div', 'bar'); row.appendChild(el('span', 'name', c.category));
+      const tr = el('span', 'track'), f = el('span', 'fill'); f.style.width = (100 * c.count / max) + '%';
+      tr.appendChild(f); row.appendChild(tr); row.appendChild(el('span', 'n', String(c.count))); root.appendChild(row);
+    });
+    root.appendChild(el('h2', '', 'Your most common mistakes'));
+    rep.top_mistakes.forEach(t => t.examples.forEach(x => root.appendChild(mistakeCard(t.category + ' (x' + t.count + ')', x))));
+  } else { root.appendChild(el('h2', '', 'No clear mistakes found. Nice!')); }
+
+  const ai = rep.ai || {};
+  listBlock(root, 'What you did well', ai.strengths);
+  if (ai.focus) { root.appendChild(el('h2', '', 'Focus for next time')); root.appendChild(el('p', '', ai.focus)); }
+  if (ai.practice_plan && ai.practice_plan.length) {
+    root.appendChild(el('h2', '', 'Practice plan'));
+    ai.practice_plan.forEach(p => { const c = el('div', 'card'); c.appendChild(el('b', '', p.title)); c.appendChild(el('p', 'why', p.exercise)); root.appendChild(c); });
+  }
+  const bar = el('div'); bar.style.cssText = 'margin-top:24px;display:flex;gap:10px;flex-wrap:wrap';
+  [buttons.primary, buttons.secondary].forEach((b, i) => {
+    if (!b) return; const btn = el('button', i ? 'ghost' : '', b[0]); btn.onclick = b[1]; bar.appendChild(btn);
+  });
+  root.appendChild(bar);
+  show('report');
+}
+
+// ---------------- progress ----------------
+$('navPractice').onclick = () => { if (!busyNav) { resetPractice(); show('practice'); } };
+$('navProgress').onclick = () => { if (!busyNav) openProgress(); };
+
+function shortDate(day) {
+  return new Date(day + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+}
+function arrow(change) {
+  if (change === null || change === undefined) return null;
+  const s = el('span', change >= 0 ? 'up' : 'down', (change >= 0 ? '\u25B2 +' : '\u25BC ') + change);
+  return s;
+}
+
+async function openProgress() {
+  show('progress');
+  const body = $('pBody'); body.innerHTML = ''; body.appendChild(el('p', 'note', 'Loading...'));
+  try {
+    const d = await apiJson('/progress', 'GET');
+    renderProgress(d);
+  } catch (e) { body.innerHTML = ''; body.appendChild(el('p', 'err', e.message)); }
+}
+
+function renderProgress(d) {
+  const body = $('pBody'); body.innerHTML = '';
+  if (!d.totals.sessions) {
+    body.appendChild(el('p', '', 'No sessions yet. Do a practice session and press stop to get your first report. It will show up here.'));
+    return;
+  }
+  const t = d.totals, grid = el('div', 'stats');
+  grid.appendChild(statCard(t.sessions, 'sessions'));
+  grid.appendChild(statCard(t.days, 'days practiced'));
+  grid.appendChild(statCard(t.minutes + ' min', 'total speaking time'));
+  const im = d.improvement;
+  if (im) {
+    const s = el('div', 'stat'); const b = el('b');
+    b.appendChild(document.createTextNode(im.first_avg + ' \u2192 ' + im.recent_avg + '  ')); const a = arrow(im.delta); if (a) b.appendChild(a);
+    s.appendChild(b); s.appendChild(el('span', '', 'score: first ' + im.sessions_compared + ' vs latest ' + im.sessions_compared + ' session(s)'));
+    grid.appendChild(s);
+  } else {
+    grid.appendChild(statCard('\u2013', 'improvement (needs 2 scored sessions)'));
+  }
+  body.appendChild(grid);
+
+  body.appendChild(el('h2', '', 'Daily track'));
+  const chart = el('div', 'chart'), dates = el('div', 'dates');
+  d.daily.slice(-30).forEach(day => {
+    const col = el('div', 'col');
+    col.appendChild(el('span', 'v', day.avg_score === null ? '' : String(day.avg_score)));
+    const b = el('div', 'b' + (day.avg_score === null ? ' none' : ''));
+    if (day.avg_score !== null) b.style.height = Math.max(4, day.avg_score * 1.2) + 'px';
+    col.appendChild(b); chart.appendChild(col);
+    dates.appendChild(el('span', '', shortDate(day.day)));
+  });
+  body.appendChild(chart); body.appendChild(dates);
+  body.appendChild(el('p', 'note', 'Bars show your average accuracy score each day. Click a day below to open its sessions and reports.'));
+
+  d.daily.slice().reverse().forEach(day => {
+    const card = el('div', 'card'), head = el('div', 'dayhead');
+    const title = el('b', '', shortDate(day.day));
+    const meta = el('span', 'note', day.sessions.length + ' session(s), ' + day.minutes + ' min, score ' + (day.avg_score === null ? '\u2013' : day.avg_score));
+    const btn = el('button', 'small ghost', 'Show'); const list = el('div'); list.hidden = true;
+    btn.onclick = () => { list.hidden = !list.hidden; btn.textContent = list.hidden ? 'Show' : 'Hide'; };
+    head.appendChild(title); head.appendChild(meta); head.appendChild(btn); card.appendChild(head);
+    day.sessions.forEach(s => {
+      const row = el('div', 'sessrow');
+      row.appendChild(el('span', '', s.field_label + '  \u00B7  score ' + (s.score === null ? '\u2013' : s.score) + '  \u00B7  ' + s.minutes + ' min  \u00B7  ' + s.mistakes + ' mistakes'));
+      const v = el('button', 'small ghost', 'View report');
+      v.onclick = async () => {
+        try { const rep = await apiJson('/sessions/' + s.id, 'GET');
+              renderSessionReport(rep, {primary: ['Back to progress', openProgress]}); }
+        catch (e) { alert(e.message); }
+      };
+      row.appendChild(v); list.appendChild(row);
+    });
+    card.appendChild(list); body.appendChild(card);
+  });
+
+  body.appendChild(el('h2', '', 'Overall report'));
+  body.appendChild(el('p', 'note', 'Built from all your sessions: improvement, scores and weaknesses by field, and what you are good at.'));
+  const go = el('button', '', 'Generate my overall report'); body.appendChild(go);
+  const out = el('div'); body.appendChild(out);
+  go.onclick = async () => {
+    go.disabled = true; go.textContent = 'Building your report...'; out.innerHTML = '';
+    try {
+      const r = await apiJson('/overall', 'POST');
+      renderOverall(r, out); go.textContent = 'Refresh overall report';
+    } catch (e) { out.appendChild(el('p', 'err', e.message)); go.textContent = 'Try again'; }
+    go.disabled = false;
+  };
+}
+
+function renderOverall(r, root) {
+  root.innerHTML = '';
+  const d = r.data, ai = r.ai || {};
+  if (ai.headline) root.appendChild(el('h2', '', ai.headline));
+  const im = d.improvement;
+  if (im) {
+    const c = el('div', 'card'); c.appendChild(el('b', '', 'Improvement'));
+    const p = el('p'); p.appendChild(document.createTextNode('Score ' + im.first_avg + ' \u2192 ' + im.recent_avg + '  ')); const a = arrow(im.delta); if (a) p.appendChild(a);
+    c.appendChild(p);
+    if (ai.improvement_summary) c.appendChild(el('p', 'why', ai.improvement_summary));
+    im.improved.forEach(x => c.appendChild(el('p', 'up', 'Improved: ' + x.category + ' (' + x.before + ' \u2192 ' + x.after + ' mistakes per 100 words)')));
+    im.needs_attention.forEach(x => c.appendChild(el('p', 'down', 'Getting worse: ' + x.category + ' (' + x.before + ' \u2192 ' + x.after + ' per 100 words)')));
+    root.appendChild(c);
+  } else {
+    const c = el('div', 'card'); c.appendChild(el('b', '', 'Improvement'));
+    c.appendChild(el('p', 'why', 'Do at least 2 sessions with 40+ words each and your improvement will show up here.')); root.appendChild(c);
+  }
+
+  root.appendChild(el('h2', '', 'Scores and weaknesses by field'));
+  root.appendChild(el('p', 'note', 'Only fields you have practiced are shown.'));
+  d.fields.forEach(f => {
+    const c = el('div', 'card'), head = el('div', 'dayhead');
+    head.appendChild(el('b', '', f.label));
+    const right = el('span'); right.appendChild(document.createTextNode('score ' + (f.avg_score === null ? '\u2013' : f.avg_score) + '  \u00B7  ' + f.sessions + ' session(s)  '));
+    const a = arrow(f.change); if (a) right.appendChild(a);
+    head.appendChild(right); c.appendChild(head);
+    if (!f.weaknesses.length) c.appendChild(el('p', 'why', 'No clear weaknesses found here yet.'));
+    f.weaknesses.forEach(w => {
+      c.appendChild(el('p', 'cat', 'Weak spot: ' + w.category + ' (' + w.per_100_words + ' per 100 words)'));
+      w.examples.forEach(x => { const l = el('p', 'why'); l.appendChild(el('span', 'orig', x.original)); l.appendChild(document.createTextNode('  \u2192  ')); l.appendChild(el('span', 'fix', x.correction)); c.appendChild(l); });
+    });
+    root.appendChild(c);
+  });
+
+  if (d.overall_weaknesses.length) {
+    root.appendChild(el('h2', '', 'Biggest weaknesses overall'));
+    d.overall_weaknesses.forEach(w => {
+      const c = el('div', 'card');
+      c.appendChild(el('div', 'cat', w.category + ' (' + w.count + ' total, ' + w.per_100_words + ' per 100 words)'));
+      w.examples.forEach(x => {
+        const line = el('p'); line.appendChild(el('span', 'orig', x.original));
+        line.appendChild(document.createTextNode('  \u2192  ')); line.appendChild(el('span', 'fix', x.correction));
+        c.appendChild(line); if (x.explanation) c.appendChild(el('p', 'why', x.explanation));
+      });
+      root.appendChild(c);
+    });
+  }
+  listBlock(root, 'Weak areas, in words', ai.weaknesses);
+
+  const s = d.strengths, good = [];
+  if (s.best_field) good.push('Your strongest field is ' + s.best_field.label + ' (score ' + s.best_field.avg_score + ').');
+  if (s.clean_categories.length) good.push('No mistakes logged in: ' + s.clean_categories.join(', ') + '.');
+  s.good_phrases.forEach(p => good.push('Nice phrase: "' + p + '"'));
+  const phrases = s.good_phrases.map(p => p.toLowerCase().replace(/[^a-z0-9' ]/g, '').trim());
+  const aiGood = (ai.strengths || []).filter(x => !phrases.includes(x.toLowerCase().replace(/[^a-z0-9' ]/g, '').trim()));
+  listBlock(root, 'What you are good at', good.concat(aiGood));
+  listBlock(root, 'Next steps', ai.next_steps);
+}
+
+// ---------------- boot ----------------
+setAuthMode('login');
+(async () => {
+  if (token) { try { await enterApp(); return; } catch (e) { loggedOut(); return; } }
+  show('auth');
+})();
+</script>
+</body>
+</html>
