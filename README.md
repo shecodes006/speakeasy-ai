@@ -28,7 +28,12 @@ Built with **Google ADK** (Agent Development Kit), Gemini, FastAPI and plain Jav
 
 ## Demo
 
-[Watch SpeakEasy Demo](docs/demo.mov)
+
+https://github.com/user-attachments/assets/36984630-4b15-4ea9-8a8f-ef3d2473746c
+
+[Download / View Demo Video](docs/demo.mov)
+
+
 
 ## How it works
 
