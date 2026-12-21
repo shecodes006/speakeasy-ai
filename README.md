@@ -33,7 +33,11 @@ https://github.com/user-attachments/assets/36984630-4b15-4ea9-8a8f-ef3d2473746c
 
 [Download / View Demo Video](docs/demo.mov)
 
+### Overall Report
+![](docs/screenshots/Overall%20report.png)
 
+### Weak Areas and Improvements
+![](docs/screenshots/Weakareas%2C%20in%20word.png)
 
 ## How it works
 
