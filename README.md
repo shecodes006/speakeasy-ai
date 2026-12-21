@@ -7,9 +7,7 @@ speak, and gives you a report when you finish. Your sessions are saved day by da
 Built with **Google ADK** (Agent Development Kit), Gemini, FastAPI and plain JavaScript.
 
 <!-- Add your own screenshots to docs/screenshots/ with these names, or edit the paths. -->
-![Practice screen](docs/screenshots/practice.png)
-![Session report](docs/screenshots/report.png)
-![Progress and daily track](docs/screenshots/progress.png)
+
 
 ## What it does
 
